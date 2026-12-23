@@ -23,7 +23,7 @@ export function Header() {
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="block rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-muted hover:bg-surface hover:text-fg hover:no-underline"
+                  className="block rounded-md px-2.5 py-2 sm:px-3 text-sm font-medium whitespace-nowrap text-muted hover:bg-surface hover:text-fg hover:no-underline"
                 >
                   {section.label}
                 </a>
