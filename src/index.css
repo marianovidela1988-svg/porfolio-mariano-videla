@@ -1,1 +1,80 @@
-/* Estilos globales: se completan en el paso 2 (Tailwind + Inter). */
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/* El tema oscuro se activa con la clase "dark" en <html> (se maneja en el paso 3). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colores de cada tema. Estilo neutro y azul como único acento. */
+:root {
+  --page: var(--color-white);
+  --surface: var(--color-gray-50);
+  --fg: var(--color-gray-900);
+  --muted: var(--color-gray-600);
+  --line: var(--color-gray-200);
+  --accent: var(--color-blue-600);
+  --accent-hover: var(--color-blue-700);
+  --on-accent: var(--color-white);
+  color-scheme: light;
+}
+
+.dark {
+  --page: var(--color-gray-950);
+  --surface: var(--color-gray-900);
+  --fg: var(--color-gray-100);
+  --muted: var(--color-gray-400);
+  --line: var(--color-gray-800);
+  --accent: var(--color-blue-400);
+  --accent-hover: var(--color-blue-300);
+  --on-accent: var(--color-gray-950);
+  color-scheme: dark;
+}
+
+/* Clases de Tailwind que usan esos colores: bg-page, text-fg, border-line, text-accent, etc. */
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-page font-sans text-fg antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold tracking-tight text-balance;
+  }
+
+  a {
+    @apply text-accent underline-offset-4 hover:text-accent-hover hover:underline;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* Botones: usar "btn-primary" o "btn-secondary" (sirven en <a> y <button>). */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-semibold no-underline transition-colors hover:no-underline;
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent;
+}
+
+@utility btn-secondary {
+  @apply btn border border-line text-fg hover:border-accent hover:text-accent;
+}
