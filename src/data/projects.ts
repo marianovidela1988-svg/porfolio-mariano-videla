@@ -13,6 +13,8 @@ export type Project = {
   videoUrl: string
   /** Link del repositorio de GitHub. COMPLETAR si todavía no existe. */
   repoUrl: string
+  /** Muestra la estética de control de emisión ("AL AIRE", marco de video). Solo RunSync Live. */
+  liveStyle?: boolean
   /** Texto del caso, opcional. */
   caseStudy?: {
     problem: string[]
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     technologies: ['Java 17', 'Spring Boot', 'PostgreSQL', 'React', 'Docker'],
     videoUrl: COMPLETAR,
     repoUrl: COMPLETAR,
+    liveStyle: true,
     caseStudy: {
       problem: [
         'En un canal de TV, las planillas de promociones, layers, memos y otras se manejaban en papel. Varias personas las editaban y debían coordinarse antes de imprimirlas. A veces se perdían o no llegaban al control. Los cambios del día se hacían con lapicera o reimprimiendo, y fuera del horario de los editores se dictaban por teléfono, con riesgo de malentendidos.',
