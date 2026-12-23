@@ -15,6 +15,8 @@ Versión 2, 23/12/2026. Objetivo: conseguir trabajo como Desarrollador Backend J
 - Sin backend y sin base de datos.
 - Publicación como Static Site gratuito en Render.
 - Repositorio y nombre del servicio: porfolio-mariano-videla.
+  - GitHub: https://github.com/marianovidela1988-svg/porfolio-mariano-videla
+  - Sitio publicado: https://porfolio-mariano-videla.onrender.com/ (Render vuelve a publicar con cada push a main).
 - Información y proyectos en archivos del frontend, de forma que sumar un proyecto sea fácil.
 - Estilos con Tailwind CSS.
 - Inter cargada con @fontsource (incluida en el sitio, sin Google Fonts).
