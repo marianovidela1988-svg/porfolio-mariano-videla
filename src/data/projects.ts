@@ -11,8 +11,12 @@ export type Project = {
   technologies: string[]
   /** Link del video de YouTube (no listado). COMPLETAR si todavía no existe. */
   videoUrl: string
-  /** Link del repositorio de GitHub. COMPLETAR si todavía no existe. */
-  repoUrl: string
+  /**
+   * Código del proyecto:
+   * - { visibility: 'public', url }: muestra el botón al repositorio (url puede ser COMPLETAR).
+   * - { visibility: 'private' }: aclara que el código es privado y ofrece pedirlo por email.
+   */
+  code: { visibility: 'public'; url: string } | { visibility: 'private' }
   /** Muestra la estética de control de emisión ("AL AIRE", marco de video). Solo RunSync Live. */
   liveStyle?: boolean
   /** Texto del caso, opcional. */
@@ -34,7 +38,8 @@ export const projects: Project[] = [
       'Aplicación web para gestionar planillas de programación de una radio o canal de TV y avisar en tiempo real a quien está al aire.',
     technologies: ['Java 17', 'Spring Boot', 'PostgreSQL', 'React', 'Docker'],
     videoUrl: COMPLETAR,
-    repoUrl: COMPLETAR,
+    // Privado porque el servicio está por venderse: el código se muestra a pedido.
+    code: { visibility: 'private' },
     liveStyle: true,
     caseStudy: {
       problem: [

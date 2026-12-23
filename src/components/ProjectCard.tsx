@@ -1,4 +1,5 @@
 import { isPending } from '../data/completar'
+import { profile } from '../data/profile'
 import type { Project } from '../data/projects'
 import { Pending } from './Pending'
 import { VideoFrame } from './VideoFrame'
@@ -25,14 +26,8 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         </div>
 
-        <div className="shrink-0">
-          {isPending(project.repoUrl) ? (
-            <Pending what="link del repositorio" />
-          ) : (
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn-primary">
-              Ver repositorio en GitHub
-            </a>
-          )}
+        <div className="shrink-0 lg:max-w-60">
+          <CodeLink project={project} />
         </div>
       </div>
 
@@ -79,5 +74,30 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       )}
     </article>
+  )
+}
+
+/** Botón al repositorio si el código es público; si es privado, aclaración y link para pedirlo por email. */
+function CodeLink({ project }: { project: Project }) {
+  const { code } = project
+
+  if (code.visibility === 'private') {
+    const subject = encodeURIComponent(`Código de ${project.name}`)
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-muted">El código es privado; puedo mostrarlo en una entrevista.</p>
+        <a href={`mailto:${profile.contact.email}?subject=${subject}`} className="btn-secondary">
+          Pedir acceso al código
+        </a>
+      </div>
+    )
+  }
+
+  if (isPending(code.url)) return <Pending what="link del repositorio" />
+
+  return (
+    <a href={code.url} target="_blank" rel="noreferrer" className="btn-primary">
+      Ver repositorio en GitHub
+    </a>
   )
 }
