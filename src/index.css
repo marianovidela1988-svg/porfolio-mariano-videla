@@ -43,8 +43,17 @@
 }
 
 @layer base {
+  /* El scroll-padding evita que el encabezado fijo tape el título al saltar a una sección.
+     En celular el encabezado tiene dos filas, por eso el espacio es mayor. */
   html {
+    @apply scroll-pt-28 sm:scroll-pt-20;
     scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
