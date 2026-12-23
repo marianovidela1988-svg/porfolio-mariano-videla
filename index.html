@@ -5,6 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mariano Videla | Desarrollador Backend Java Junior</title>
+    <!-- Aplica el tema antes de mostrar la página, para evitar un parpadeo.
+         Usa la elección guardada; si no hay, la preferencia del dispositivo.
+         La clave "tema" debe coincidir con src/hooks/useTheme.ts. -->
+    <script>
+      (function () {
+        var tema = null
+        try {
+          tema = localStorage.getItem('tema')
+        } catch (e) {}
+        if (tema !== 'light' && tema !== 'dark') {
+          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.classList.toggle('dark', tema === 'dark')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
