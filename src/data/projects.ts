@@ -1,5 +1,4 @@
-import { COMPLETAR } from './completar'
-
+// Para un dato que todavía falta, usar COMPLETAR de './completar'.
 // Proyectos que muestra la página. Para sumar uno, agregar un elemento a la lista `projects`.
 
 export type Project = {
@@ -37,7 +36,7 @@ export const projects: Project[] = [
     summary:
       'Aplicación web para gestionar planillas de programación de una radio o canal de TV y avisar en tiempo real a quien está al aire.',
     technologies: ['Java 17', 'Spring Boot', 'PostgreSQL', 'React', 'Docker'],
-    videoUrl: COMPLETAR,
+    videoUrl: 'https://youtu.be/HsoeZAt96WQ',
     // Privado porque el servicio está por venderse: el código se muestra a pedido.
     code: { visibility: 'private' },
     liveStyle: true,
