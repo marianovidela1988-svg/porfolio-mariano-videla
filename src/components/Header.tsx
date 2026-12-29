@@ -1,45 +1,45 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { sections } from '../data/sections'
-import { useActiveSection } from '../hooks/useActiveSection'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { sections, type SectionId } from '../data/sections'
 import { ThemeToggle } from './ThemeToggle'
 
-// Fuera del componente para que la lista no cambie entre renders.
-const sectionIds = sections.map((section) => section.id)
-// Inicio no tiene link en la barra.
-const navSections = sections.slice(1)
+// Todas las secciones, Inicio incluida, son pestañas.
+const navSections = sections
 
-/** Encabezado fijo: nombre, navegación por anclas con la pestaña activa marcada, y botón de tema. */
-export function Header() {
-  const { active, select } = useActiveSection(sectionIds)
+type HeaderProps = {
+  active: SectionId
+  onSelect: (id: SectionId) => void
+}
+
+/** Encabezado: pestañas de las secciones con la activa marcada, y botón de tema. */
+export function Header({ active, onSelect }: HeaderProps) {
+  const select = (id: SectionId) => (event: MouseEvent) => {
+    // El mazo cambia de hoja en lugar de que el navegador salte al ancla.
+    event.preventDefault()
+    onSelect(id)
+  }
 
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-page/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 px-6 py-3">
-        <a
-          href="#inicio"
-          onClick={() => select('inicio')}
-          className="font-bold text-fg hover:text-fg hover:no-underline"
+    <header className="relative z-10 border-b border-line bg-page">
+      {/* Una sola fila: pestañas a la izquierda y botón de tema a la derecha.
+          Si en celular no entran, las pestañas se deslizan de costado; los bordes se desvanecen para que se note. */}
+      <div className="mx-auto flex max-w-5xl items-center gap-3 py-3 pr-4 sm:gap-6 sm:px-6">
+        <nav
+          aria-label="Secciones"
+          className="min-w-0 flex-1 scroll-pr-8 scroll-pl-4 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:[mask-image:none]"
         >
-          {sections[0].label}
-        </a>
-
-        {/* Escritorio: nombre, navegación y botón de tema en una fila.
-            Celular: nombre y botón arriba; la navegación abajo, con desplazamiento horizontal. */}
-        <div className="sm:order-last">
-          <ThemeToggle />
-        </div>
-
-        <nav aria-label="Secciones" className="order-last -mx-6 w-[calc(100%+3rem)] overflow-x-auto sm:order-none sm:mx-0 sm:ml-auto sm:w-auto">
           <NavLinks active={active} onSelect={select} />
         </nav>
+        <div className="shrink-0">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )
 }
 
 type NavLinksProps = {
-  active: string | null
-  onSelect: (id: string) => void
+  active: SectionId
+  onSelect: (id: SectionId) => (event: MouseEvent) => void
 }
 
 type Indicator = {
@@ -96,8 +96,11 @@ function NavLinks({ active, onSelect }: NavLinksProps) {
   }
 
   // Al cambiar de pestaña: deslizarse desde la anterior.
+  // En celular, si las pestañas no entran, se corre la barra para que la activa quede a la vista.
   useLayoutEffect(() => {
     measure(activeIndex, previousIndex.current)
+    const link = activeIndex >= 0 ? linkRefs.current.get(navSections[activeIndex].id) : undefined
+    link?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
     previousIndex.current = activeIndex
     activeIndexRef.current = activeIndex
     // eslint-disable-next-line react-hooks/exhaustive-deps -- measure solo usa refs y setState
@@ -139,7 +142,7 @@ function NavLinks({ active, onSelect }: NavLinksProps) {
   }
 
   return (
-    <div ref={listRef} className="relative">
+    <div ref={listRef} className="relative w-max">
       {/* Burbuja de la pestaña activa, detrás del texto. Sin animación si el dispositivo pide menos movimiento. */}
       <span
         aria-hidden="true"
@@ -147,7 +150,7 @@ function NavLinks({ active, onSelect }: NavLinksProps) {
         style={indicatorStyle}
       />
 
-      <ul className="relative flex gap-1 px-4 pt-2 sm:px-0 sm:pt-0">
+      <ul className="relative flex gap-1 pr-8 pl-4 sm:px-0">
         {navSections.map((section) => {
           const isActive = section.id === active
           return (
@@ -158,7 +161,7 @@ function NavLinks({ active, onSelect }: NavLinksProps) {
                   else linkRefs.current.delete(section.id)
                 }}
                 href={`#${section.id}`}
-                onClick={() => onSelect(section.id)}
+                onClick={onSelect(section.id)}
                 aria-current={isActive ? 'true' : undefined}
                 className={`block rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors hover:no-underline sm:px-3.5 ${
                   isActive ? 'text-accent hover:text-accent' : 'text-muted hover:bg-surface hover:text-fg'

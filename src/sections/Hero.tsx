@@ -3,11 +3,11 @@ import { profile } from '../data/profile'
 /** Sección "Inicio": nombre, puesto, frase y botón para descargar el CV. */
 export function Hero() {
   return (
-    <section id="inicio" aria-label="Inicio" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="inicio" aria-label="Inicio" className="py-16 text-center sm:py-24">
+      <div className="px-6 sm:px-10">
         <h1 className="text-4xl sm:text-6xl">{profile.name}</h1>
         <p className="mt-3 text-xl font-semibold text-muted sm:text-2xl">{profile.role}</p>
-        <p className="mt-6 max-w-2xl text-lg text-pretty sm:text-xl">{profile.tagline}</p>
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-pretty sm:text-xl">{profile.tagline}</p>
 
         <div className="mt-10">
           <a href={profile.cvUrl} download="CV Mariano Videla.pdf" className="btn-primary">

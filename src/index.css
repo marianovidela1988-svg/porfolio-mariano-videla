@@ -14,6 +14,9 @@
   --accent: var(--color-blue-600);
   --accent-hover: var(--color-blue-700);
   --on-accent: var(--color-white);
+  /* Mazo de secciones: el fondo donde se apoya y las hojas. */
+  --desk: var(--color-gray-100);
+  --sheet: var(--color-white);
   color-scheme: light;
 }
 
@@ -26,6 +29,8 @@
   --accent: var(--color-blue-400);
   --accent-hover: var(--color-blue-300);
   --on-accent: var(--color-gray-950);
+  --desk: var(--color-black);
+  --sheet: var(--color-gray-950);
   color-scheme: dark;
 }
 
@@ -40,6 +45,8 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
 }
 
 @layer base {

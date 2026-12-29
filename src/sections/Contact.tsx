@@ -22,11 +22,11 @@ export function Contact() {
             <a
               href={link.href}
               {...(link.external && { target: '_blank', rel: 'noreferrer' })}
-              className="group flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5 text-fg transition-colors hover:border-accent hover:text-fg hover:no-underline"
+              className="group relative flex h-full items-center justify-center rounded-xl border border-line bg-surface px-5 py-5 text-fg transition-colors hover:border-accent hover:text-fg hover:no-underline"
             >
               <span className="min-w-0">
                 <span className="block text-sm font-semibold text-muted">{link.label}</span>
-                <span className="mt-1 block font-medium break-words group-hover:text-accent">{link.value}</span>
+                <span className="mt-1 block text-[0.95rem] font-medium break-words group-hover:text-accent">{link.value}</span>
               </span>
               <ArrowIcon />
               {link.external && <span className="sr-only">(se abre en una pestaña nueva)</span>}
@@ -41,7 +41,7 @@ export function Contact() {
 function ArrowIcon() {
   return (
     <svg
-      className="shrink-0 text-muted group-hover:text-accent"
+      className="absolute top-3 right-3 text-muted group-hover:text-accent"
       width="20"
       height="20"
       viewBox="0 0 24 24"

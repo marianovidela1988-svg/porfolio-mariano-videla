@@ -5,7 +5,7 @@ import { profile } from '../data/profile'
 export function About() {
   return (
     <Section id="sobre-mi">
-      <div className="max-w-prose space-y-5 text-lg leading-relaxed text-pretty">
+      <div className="mx-auto max-w-prose space-y-5 text-lg leading-relaxed text-pretty">
         {profile.about.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

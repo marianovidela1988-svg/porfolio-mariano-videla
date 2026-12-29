@@ -9,7 +9,7 @@ export function Skills() {
         {profile.skills.map((group) => (
           <div key={group.title} className="rounded-xl border border-line bg-surface p-5">
             <h3 className="text-lg">{group.title}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap justify-center gap-2">
               {group.items.map((item) => (
                 <li key={item} className="rounded-md border border-line bg-page px-3 py-1 text-sm font-medium">
                   {item}

@@ -11,13 +11,13 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article id={project.id} aria-labelledby={titleId} className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col items-center gap-6">
         <div className="max-w-2xl">
           <h3 id={titleId} className="text-2xl sm:text-3xl">
             {project.name}
           </h3>
           <p className="mt-3 text-lg text-pretty">{project.summary}</p>
-          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías">
+          <ul className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Tecnologías">
             {project.technologies.map((tech) => (
               <li key={tech} className="rounded-md border border-line bg-page px-3 py-1 text-sm font-medium">
                 {tech}
@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         </div>
 
-        <div className="shrink-0 lg:max-w-60">
+        <div className="max-w-sm">
           <CodeLink project={project} />
         </div>
       </div>
@@ -51,10 +51,10 @@ export function ProjectCard({ project }: { project: Project }) {
             <p className="mt-3 leading-relaxed text-muted">{project.caseStudy.solution.intro}</p>
             <ul className="mt-3 space-y-2 leading-relaxed text-muted">
               {project.caseStudy.solution.points.map((point) => (
-                <li key={point} className="flex gap-3">
+                <li key={point}>
                   {/* En RunSync Live el marcador es amarillo, como una celda con un cambio. */}
                   <span
-                    className={`mt-2 size-2.5 shrink-0 rounded-xs ${live ? 'bg-yellow-400' : 'bg-accent'}`}
+                    className={`mr-2 inline-block size-2.5 rounded-xs align-middle ${live ? 'bg-yellow-400' : 'bg-accent'}`}
                     aria-hidden="true"
                   />
                   <span>{point}</span>
