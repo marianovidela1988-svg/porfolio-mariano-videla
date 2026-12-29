@@ -1,26 +1,8 @@
 @import '@fontsource-variable/inter';
 @import 'tailwindcss';
 
-/* El tema oscuro se activa con la clase "dark" en <html> (se maneja en el paso 3). */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Colores de cada tema. Estilo neutro y azul como único acento. */
+/* Colores del sitio (solo tema oscuro). Estilo neutro y azul como único acento. */
 :root {
-  --page: var(--color-white);
-  --surface: var(--color-gray-50);
-  --fg: var(--color-gray-900);
-  --muted: var(--color-gray-600);
-  --line: var(--color-gray-200);
-  --accent: var(--color-blue-600);
-  --accent-hover: var(--color-blue-700);
-  --on-accent: var(--color-white);
-  /* Mazo de secciones: el fondo donde se apoya y las hojas. */
-  --desk: var(--color-gray-100);
-  --sheet: var(--color-white);
-  color-scheme: light;
-}
-
-.dark {
   --page: var(--color-gray-950);
   --surface: var(--color-gray-900);
   --fg: var(--color-gray-100);
@@ -29,6 +11,7 @@
   --accent: var(--color-blue-400);
   --accent-hover: var(--color-blue-300);
   --on-accent: var(--color-gray-950);
+  /* Mazo de secciones: el fondo donde se apoya y las hojas. */
   --desk: var(--color-black);
   --sheet: var(--color-gray-950);
   color-scheme: dark;

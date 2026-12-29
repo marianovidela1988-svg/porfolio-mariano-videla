@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { sections, type SectionId } from '../data/sections'
-import { ThemeToggle } from './ThemeToggle'
 
 // Todas las secciones, Inicio incluida, son pestañas.
 const navSections = sections
@@ -10,7 +9,7 @@ type HeaderProps = {
   onSelect: (id: SectionId) => void
 }
 
-/** Encabezado: pestañas de las secciones con la activa marcada, y botón de tema. */
+/** Encabezado: pestañas de las secciones con la activa marcada. */
 export function Header({ active, onSelect }: HeaderProps) {
   const select = (id: SectionId) => (event: MouseEvent) => {
     // El mazo cambia de hoja en lugar de que el navegador salte al ancla.
@@ -20,18 +19,15 @@ export function Header({ active, onSelect }: HeaderProps) {
 
   return (
     <header className="relative z-10 border-b border-line bg-page">
-      {/* Una sola fila: pestañas a la izquierda y botón de tema a la derecha.
-          Si en celular no entran, las pestañas se deslizan de costado; los bordes se desvanecen para que se note. */}
-      <div className="mx-auto flex max-w-5xl items-center gap-3 py-3 pr-4 sm:gap-6 sm:px-6">
+      {/* Una sola fila de pestañas. Si en celular no entran, se deslizan de costado;
+          los bordes se desvanecen para que se note. */}
+      <div className="mx-auto flex max-w-5xl items-center py-3 sm:px-6">
         <nav
           aria-label="Secciones"
           className="min-w-0 flex-1 scroll-pr-8 scroll-pl-4 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:[mask-image:none]"
         >
           <NavLinks active={active} onSelect={select} />
         </nav>
-        <div className="shrink-0">
-          <ThemeToggle />
-        </div>
       </div>
     </header>
   )

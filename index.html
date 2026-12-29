@@ -9,7 +9,7 @@
       name="description"
       content="Mariano Videla, Desarrollador Backend Java Junior. Construyo aplicaciones web con Java y Spring Boot, pensadas para resolver problemas reales."
     />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://porfolio-mariano-videla.onrender.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://porfolio-mariano-videla.onrender.com/" />
@@ -19,21 +19,6 @@
       property="og:description"
       content="Construyo aplicaciones web con Java y Spring Boot, pensadas para resolver problemas reales."
     />
-    <!-- Aplica el tema antes de mostrar la página, para evitar un parpadeo.
-         Usa la elección guardada; si no hay, la preferencia del dispositivo.
-         La clave "tema" debe coincidir con src/hooks/useTheme.ts. -->
-    <script>
-      (function () {
-        var tema = null
-        try {
-          tema = localStorage.getItem('tema')
-        } catch (e) {}
-        if (tema !== 'light' && tema !== 'dark') {
-          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
-        document.documentElement.classList.toggle('dark', tema === 'dark')
-      })()
-    </script>
   </head>
   <body>
     <div id="root"></div>
