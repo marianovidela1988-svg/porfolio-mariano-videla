@@ -60,3 +60,19 @@ export const projects: Project[] = [
     },
   },
 ]
+
+/**
+ * Proyectos en preparación: se muestran como tarjeta con "Próximamente" y no se pueden abrir.
+ * Cuando uno esté listo, pasarlo a `projects` con todos sus datos.
+ */
+export type UpcomingProject = {
+  id: string
+  name: string
+}
+
+export const upcomingProjects: UpcomingProject[] = [
+  {
+    id: 'gestion-de-stock',
+    name: 'Sistema de Gestión de Stock Integrado con API REST y Automatización de Pedidos',
+  },
+]

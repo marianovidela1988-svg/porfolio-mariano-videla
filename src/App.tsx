@@ -10,17 +10,20 @@ import { Skills } from './sections/Skills'
 
 const sectionIds = sections.map((section) => section.id)
 
-// Hojas del mazo, en el mismo orden que la navegación.
-const sheets: DeckSheet[] = [
-  { id: 'inicio', content: <Hero /> },
-  { id: 'sobre-mi', content: <About /> },
-  { id: 'tecnologias', content: <Skills /> },
-  { id: 'proyectos', content: <Projects /> },
-  { id: 'contacto', content: <Contact /> },
-]
-
 function App() {
-  const { selected, select } = useSelectedSection(sectionIds)
+  const { selected, detail, select } = useSelectedSection(sectionIds)
+
+  // Hojas del mazo, en el mismo orden que la navegación.
+  const sheets: DeckSheet[] = [
+    { id: 'inicio', content: <Hero /> },
+    { id: 'sobre-mi', content: <About /> },
+    { id: 'tecnologias', content: <Skills /> },
+    {
+      id: 'proyectos',
+      content: <Projects openId={selected === 'proyectos' ? detail : null} onOpen={(id) => select('proyectos', id)} />,
+    },
+    { id: 'contacto', content: <Contact /> },
+  ]
 
   return (
     // La página ocupa exactamente la pantalla y no se desplaza; se desplaza cada hoja por dentro.

@@ -32,6 +32,14 @@
   --color-sheet: var(--sheet);
 }
 
+/* Aparición suave del contenido (por ejemplo, al abrir un proyecto). */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
 @layer base {
   /* El scroll-padding evita que el encabezado fijo tape el título al saltar a una sección.
      En celular el encabezado tiene dos filas, por eso el espacio es mayor. */

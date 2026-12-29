@@ -76,6 +76,7 @@ export function Deck({ sheets, selected }: DeckProps) {
             {/* Las hojas de abajo se ven en blanco, como papel; el contenido aparece cuando la hoja queda arriba.
                 La que se va hacia abajo conserva su contenido mientras se desliza. */}
             <div
+              data-sheet-scroll
               className="h-full overflow-y-auto overscroll-contain rounded-2xl transition-opacity duration-600 [scrollbar-color:var(--line)_transparent] [scrollbar-width:thin] motion-reduce:transition-none"
               style={{ opacity: depth > 0 ? 0 : 1, transitionDelay: isTop ? `${Math.max(delay, 300)}ms` : '0ms' }}
             >
